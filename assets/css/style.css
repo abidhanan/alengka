@@ -420,7 +420,6 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .card__price { display: flex; flex-direction: column; line-height: 1.2; font-weight: 700; font-size: 17px; color: var(--green); }
 .card__price small { font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
 .card__price del { font-size: 12.5px; font-weight: 500; color: var(--muted); margin-top: 2px; order: 3; }
-.card__price--ask { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 19px; }
 
 .catalog__more { display: flex; justify-content: center; margin-top: 40px; }
 .catalog__more[hidden] { display: none; }
@@ -610,7 +609,6 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .pd__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 22px 0 8px; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .pd__price small { width: 100%; font-size: 11.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .pd__price strong { font-size: 28px; font-weight: 700; color: var(--green); line-height: 1.1; }
-.pd__price strong.is-ask { font-family: var(--font-display); font-style: italic; font-weight: 600; }
 .pd__price del { font-size: 15px; color: var(--muted); }
 .pd__label { margin: 22px 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); }
 .pd__specs li { position: relative; padding-left: 26px; font-size: 15px; line-height: 1.55; color: var(--text); }
