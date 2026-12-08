@@ -5,7 +5,7 @@
   'use strict';
 
   var WA_NUMBER = '62882007496566';
-  var PAGE_SIZE = 8;
+  var PAGE_SIZE = 12;
   var CAT_LABEL = {
     kursi: 'Kursi & Stool',
     bangku: 'Bangku & Meja Panjang',
@@ -164,7 +164,7 @@
       '<article class="card" style="--i:' + (i % PAGE_SIZE) + '">' +
        '<div class="card__inner">' +
         '<button class="card__open" data-open="' + p.id + '" aria-label="Lihat detail ' + esc(p.name) + '"></button>' +
-        '<div class="card__media" data-placeholder="' + esc(p.name) + '">' +
+        '<div class="card__media' + (p.cutout ? ' card__media--cutout' : '') + '" data-placeholder="' + esc(p.name) + '">' +
           '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + ' | Alengka Home Living" loading="lazy" decoding="async" width="900" height="900">' +
         '</div>' +
         '<div class="card__body">' +
@@ -258,6 +258,8 @@
     var img = $('#pdImg');
     var media = $('#pdMedia');
     var multi = photosOf(p).length > 1;
+    media.classList.toggle('is-cutout', !!p.cutout);
+    img.dataset.cutout = p.cutout ? '1' : '';
     media.setAttribute('data-placeholder', p.name);
     img.setAttribute('data-caption', p.name);
     img.alt = p.name + ' | Alengka Home Living';
@@ -315,9 +317,10 @@
   var lbCap = $('#lightboxCap');
   var lastFocus = null;
 
-  var openLb = function (src, cap) {
+  var openLb = function (src, cap, opener) {
     lastFocus = document.activeElement;
     lbImg.src = src; lbImg.alt = cap || '';
+    lbImg.classList.toggle('is-cutout', !!(opener && opener.dataset && opener.dataset.cutout));
     lbCap.textContent = cap || '';
     lb.hidden = false;
     requestAnimationFrame(function () { lb.classList.add('is-open'); });
@@ -334,7 +337,7 @@
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-lightbox]');
     if (!t || t.closest('.is-missing')) return;
-    openLb(t.getAttribute('data-lightbox'), t.getAttribute('data-caption'));
+    openLb(t.getAttribute('data-lightbox'), t.getAttribute('data-caption'), t);
   });
   lb.addEventListener('click', function (e) { if (e.target === lb || e.target.closest('.lightbox__close')) closeLb(); });
   document.addEventListener('keydown', function (e) {

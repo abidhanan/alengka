@@ -391,6 +391,14 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 }
 .card:hover .card__media::after { opacity: 1; }
 
+/* Foto produk tanpa latar (transparan): tampil utuh di atas latar krem */
+.card__media--cutout { background: #F6F1E8; }
+.card__media--cutout img { object-fit: contain; padding: 9% 9% 7%; }
+.card:hover .card__media--cutout img { transform: scale(1.04); }
+.pd__media.is-cutout { background: #F6F1E8; }
+.pd__media.is-cutout img { object-fit: contain; padding: 36px; }
+.lightbox__figure img.is-cutout { background: #F6F1E8; padding: 28px; }
+
 /* Placeholder elegan jika file foto belum tersedia */
 .card__media.is-missing img { display: none; }
 .card__media.is-missing::before {
