@@ -5,12 +5,13 @@
   'use strict';
 
   var WA_NUMBER = '62882007496566';
-  var PAGE_SIZE = 12;
+  var STAGGER = 12; // jeda animasi muncul tiap 12 kartu
   var CAT_LABEL = {
     kursi: 'Kursi & Stool',
     bangku: 'Bangku & Meja Panjang',
     meja: 'Meja',
-    set: 'Set Meja & Kursi'
+    set: 'Set Meja & Kursi',
+    jati: 'Koleksi Jati & Rotan'
   };
   var products = window.ALENGKA_PRODUCTS || [];
 
@@ -140,9 +141,8 @@
 
   /* ---------- Katalog produk ---------- */
   var grid = $('#products');
-  var moreBtn = $('#loadMore');
   var tabs = $$('.tab');
-  var state = { cat: 'kursi', shown: PAGE_SIZE };
+  var state = { cat: 'kursi' };
 
   var priceHTML = function (p) {
     if (p.price == null) return '<p class="card__price card__price--ask"><small>Harga</small>Hubungi Kami</p>';
@@ -161,7 +161,7 @@
   var cardHTML = function (p, i) {
     var msg = waMsg(p);
     return '' +
-      '<article class="card" style="--i:' + (i % PAGE_SIZE) + '">' +
+      '<article class="card" style="--i:' + (i % STAGGER) + '">' +
        '<div class="card__inner">' +
         '<button class="card__open" data-open="' + p.id + '" aria-label="Lihat detail ' + esc(p.name) + '"></button>' +
         '<div class="card__media' + (p.cutout ? ' card__media--cutout' : '') + '" data-placeholder="' + esc(p.name) + '">' +
@@ -180,11 +180,9 @@
       '</article>';
   };
 
-  var render = function (append) {
+  var render = function () {
     var list = products.filter(function (p) { return p.cat === state.cat; });
-    var from = append ? state.shown - PAGE_SIZE : 0;
-    var html = list.slice(from, state.shown).map(function (p, k) { return cardHTML(p, from + k); }).join('');
-    if (append) grid.insertAdjacentHTML('beforeend', html); else grid.innerHTML = html;
+    grid.innerHTML = list.map(cardHTML).join('');   // semua produk langsung tampil
 
     // Foto belum ada / gagal dimuat -> tampilkan placeholder elegan
     $$('.card__media img', grid).forEach(function (img) {
@@ -193,22 +191,17 @@
       var fail = function () { img.parentNode.classList.add('is-missing'); };
       if (img.complete && img.naturalWidth === 0) fail(); else img.addEventListener('error', fail);
     });
-
-    var left = list.length - state.shown;
-    moreBtn.parentNode.hidden = left <= 0;
-    moreBtn.textContent = 'Tampilkan Lebih Banyak (' + Math.max(left, 0) + ')';
   };
 
   var selectCat = function (cat) {
     state.cat = cat;
-    state.shown = PAGE_SIZE;
     tabs.forEach(function (t) {
       var on = t.getAttribute('data-cat') === cat;
       t.classList.toggle('is-active', on);
       t.setAttribute('aria-selected', on);
       if (on && t.scrollIntoView && window.innerWidth < 600) t.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
     });
-    render(false);
+    render();
     var tabsBar = $('#tabs');
     if (tabsBar.classList.contains('is-stuck')) {
       window.scrollTo({ top: grid.getBoundingClientRect().top + window.scrollY - stickyOffset() - 16, behavior: 'smooth' });
@@ -226,12 +219,11 @@
   window.addEventListener('resize', checkStuck);
 
   tabs.forEach(function (t) { t.addEventListener('click', function () { selectCat(t.getAttribute('data-cat')); }); });
-  moreBtn.addEventListener('click', function () { state.shown += PAGE_SIZE; render(true); });
   $$('[data-goto]').forEach(function (a) {
     a.addEventListener('click', function () { selectCat(a.getAttribute('data-goto')); });
   });
 
-  render(false);
+  render();
 
   /* ---------- Detail produk ---------- */
   var pd = $('#productDetail');
