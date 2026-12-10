@@ -6,24 +6,18 @@
 
   var WA_NUMBER = '62882007496566';
   var STAGGER = 12; // jeda animasi muncul tiap 12 kartu
-  var CAT_LABEL = {
-    kursi: 'Kursi & Stool',
-    bangku: 'Bangku & Meja Panjang',
-    meja: 'Meja',
-    set: 'Set Meja & Kursi',
-    jati: 'Koleksi Jati & Rotan'
-  };
-  var SUBS = [   // sub-kategori untuk tab "Koleksi Jati & Rotan"
+  var CATS = [   // urutan & nama tab kategori
     { key: 'all', label: 'Semua' },
-    { key: 'anyam', label: 'Kursi Jati Anyam' },
-    { key: 'makan', label: 'Kursi Makan' },
+    { key: 'kursi', label: 'Kursi' },
     { key: 'lounge', label: 'Kursi Lounge' },
     { key: 'bar', label: 'Kursi Bar' },
     { key: 'bistro', label: 'Kursi Bistro Rotan' },
-    { key: 'bangku', label: 'Bangku' },
-    { key: 'stool', label: 'Stool' }
+    { key: 'stool', label: 'Stool & Ottoman' },
+    { key: 'bangku', label: 'Bangku & Meja Panjang' },
+    { key: 'meja', label: 'Meja' },
+    { key: 'set', label: 'Set Meja & Kursi' }
   ];
-  var SUB_LABEL = {}; SUBS.forEach(function (x) { SUB_LABEL[x.key] = x.label; });
+  var CAT_LABEL = {}; CATS.forEach(function (c) { CAT_LABEL[c.key] = c.label; });
   var products = window.ALENGKA_PRODUCTS || [];
 
   var $ = function (s, ctx) { return (ctx || document).querySelector(s); };
@@ -152,9 +146,12 @@
 
   /* ---------- Katalog produk ---------- */
   var grid = $('#products');
+  var tabsEl = $('#tabs');
+  tabsEl.innerHTML = CATS.map(function (c, i) {
+    return '<button class="tab' + (i === 0 ? ' is-active' : '') + '" type="button" role="tab" aria-selected="' + (i === 0) + '" aria-controls="products" data-cat="' + c.key + '">' + c.label + '</button>';
+  }).join('');
   var tabs = $$('.tab');
-  var state = { cat: 'kursi', sub: 'all' };
-  var subBar = $('#subtabs');
+  var state = { cat: 'all' };
 
   var priceHTML = function (p) {
     if (p.price == null) return '<p class="card__price card__price--ask"><small>Harga</small>Hubungi Kami</p>';
@@ -193,9 +190,7 @@
   };
 
   var render = function () {
-    var list = products.filter(function (p) {
-      return p.cat === state.cat && (state.cat !== 'jati' || state.sub === 'all' || p.sub === state.sub);
-    });
+    var list = products.filter(function (p) { return state.cat === 'all' || p.cat === state.cat; });
     grid.innerHTML = list.map(cardHTML).join('');   // semua produk langsung tampil
 
     // Foto belum ada / gagal dimuat -> tampilkan placeholder elegan
@@ -207,27 +202,8 @@
     });
   };
 
-  var renderSubs = function () {
-    var on = state.cat === 'jati';
-    subBar.hidden = !on;
-    if (!on) return;
-    subBar.innerHTML = SUBS.map(function (x) {
-      return '<button class="subtab' + (x.key === state.sub ? ' is-active' : '') + '" type="button" data-sub="' + x.key + '" aria-pressed="' + (x.key === state.sub) + '">' + x.label + '</button>';
-    }).join('');
-  };
-
-  subBar.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-sub]');
-    if (!b) return;
-    state.sub = b.getAttribute('data-sub');
-    renderSubs();
-    render();
-  });
-
   var selectCat = function (cat) {
     state.cat = cat;
-    state.sub = 'all';
-    renderSubs();
     tabs.forEach(function (t) {
       var on = t.getAttribute('data-cat') === cat;
       t.classList.toggle('is-active', on);
@@ -242,7 +218,6 @@
   };
 
   /* ---------- Filter kategori menempel saat scroll ---------- */
-  var tabsEl = $('#tabs');
   var stickyOffset = function () { return tabsEl.offsetHeight + parseFloat(getComputedStyle(tabsEl).top); };
   var checkStuck = function () {
     var top = parseFloat(getComputedStyle(tabsEl).top);
@@ -294,7 +269,7 @@
     showPhoto(0);
 
 
-    $('#pdCat').textContent = (p.sub && SUB_LABEL[p.sub]) || CAT_LABEL[p.cat];
+    $('#pdCat').textContent = CAT_LABEL[p.cat] || '';
     $('#pdTitle').textContent = p.name;
     $('#pdPrice').innerHTML = p.price == null
       ? '<small>Harga</small><strong class="is-ask">Hubungi Kami</strong>'
