@@ -13,6 +13,17 @@
     set: 'Set Meja & Kursi',
     jati: 'Koleksi Jati & Rotan'
   };
+  var SUBS = [   // sub-kategori untuk tab "Koleksi Jati & Rotan"
+    { key: 'all', label: 'Semua' },
+    { key: 'anyam', label: 'Kursi Jati Anyam' },
+    { key: 'makan', label: 'Kursi Makan' },
+    { key: 'lounge', label: 'Kursi Lounge' },
+    { key: 'bar', label: 'Kursi Bar' },
+    { key: 'bistro', label: 'Kursi Bistro Rotan' },
+    { key: 'bangku', label: 'Bangku' },
+    { key: 'stool', label: 'Stool' }
+  ];
+  var SUB_LABEL = {}; SUBS.forEach(function (x) { SUB_LABEL[x.key] = x.label; });
   var products = window.ALENGKA_PRODUCTS || [];
 
   var $ = function (s, ctx) { return (ctx || document).querySelector(s); };
@@ -142,7 +153,8 @@
   /* ---------- Katalog produk ---------- */
   var grid = $('#products');
   var tabs = $$('.tab');
-  var state = { cat: 'kursi' };
+  var state = { cat: 'kursi', sub: 'all' };
+  var subBar = $('#subtabs');
 
   var priceHTML = function (p) {
     if (p.price == null) return '<p class="card__price card__price--ask"><small>Harga</small>Hubungi Kami</p>';
@@ -181,7 +193,9 @@
   };
 
   var render = function () {
-    var list = products.filter(function (p) { return p.cat === state.cat; });
+    var list = products.filter(function (p) {
+      return p.cat === state.cat && (state.cat !== 'jati' || state.sub === 'all' || p.sub === state.sub);
+    });
     grid.innerHTML = list.map(cardHTML).join('');   // semua produk langsung tampil
 
     // Foto belum ada / gagal dimuat -> tampilkan placeholder elegan
@@ -193,8 +207,27 @@
     });
   };
 
+  var renderSubs = function () {
+    var on = state.cat === 'jati';
+    subBar.hidden = !on;
+    if (!on) return;
+    subBar.innerHTML = SUBS.map(function (x) {
+      return '<button class="subtab' + (x.key === state.sub ? ' is-active' : '') + '" type="button" data-sub="' + x.key + '" aria-pressed="' + (x.key === state.sub) + '">' + x.label + '</button>';
+    }).join('');
+  };
+
+  subBar.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-sub]');
+    if (!b) return;
+    state.sub = b.getAttribute('data-sub');
+    renderSubs();
+    render();
+  });
+
   var selectCat = function (cat) {
     state.cat = cat;
+    state.sub = 'all';
+    renderSubs();
     tabs.forEach(function (t) {
       var on = t.getAttribute('data-cat') === cat;
       t.classList.toggle('is-active', on);
@@ -261,7 +294,7 @@
     showPhoto(0);
 
 
-    $('#pdCat').textContent = CAT_LABEL[p.cat];
+    $('#pdCat').textContent = (p.sub && SUB_LABEL[p.sub]) || CAT_LABEL[p.cat];
     $('#pdTitle').textContent = p.name;
     $('#pdPrice').innerHTML = p.price == null
       ? '<small>Harga</small><strong class="is-ask">Hubungi Kami</strong>'

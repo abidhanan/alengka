@@ -338,6 +338,16 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .tab:hover { border-color: var(--green); color: var(--green); }
 .tab.is-active { background: var(--green); border-color: var(--green); color: var(--beige); box-shadow: var(--shadow); }
 
+.subtabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: -14px 0 30px; }
+.subtabs[hidden] { display: none; }
+.subtab {
+  padding: 8px 16px; border-radius: 100px; font-size: 13.5px; font-weight: 600;
+  color: var(--text); background: transparent; border: 1px solid var(--sand);
+  transition: all .3s var(--ease);
+}
+.subtab:hover { border-color: var(--green); color: var(--green); }
+.subtab.is-active { background: var(--green-soft); border-color: var(--green); color: var(--green); }
+
 .products {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
   min-height: 400px;
@@ -799,6 +809,9 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 
 /* Perapian khusus HP */
 @media (max-width: 600px) {
+  .subtabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: -8px -18px 22px; padding: 4px 18px 8px; scrollbar-width: none; }
+  .subtabs::-webkit-scrollbar { display: none; }
+  .subtab { flex-shrink: 0; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .section { padding: 44px 0; }
   .section__head { margin-bottom: 28px; }
