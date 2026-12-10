@@ -8,13 +8,21 @@
 
   <!-- ===== SEO ===== -->
   <meta name="description" content="Alengka Home Living, spesialis furnitur indoor dan outdoor custom untuk Cafe, Restoran, Padel, Hotel, Villa, dan Hunian. Rangka besi tebal, 200+ pilihan warna, desain dan ukuran bisa request, kirim ke seluruh Indonesia.">
-  <meta name="keywords" content="Alengka Home Living, furnitur custom, meja kursi cafe, kursi besi, meja cafe, furnitur outdoor, furnitur restoran, kursi padel, furnitur hotel, furnitur villa, kursi palisade">
-  <meta name="author" content="Alengka Home Living">
-  <meta name="robots" content="index, follow">
+    <meta name="author" content="Alengka Home Living">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="language" content="Indonesian">
+  <meta name="geo.region" content="ID">
+  <meta name="geo.placename" content="Indonesia">
+  <meta name="rating" content="general">
   <meta name="format-detection" content="telephone=no">
   <meta name="theme-color" content="#1F3A2E">
   <!-- Alamat utama website. Jika domain berubah, ganti semua https://alengka.web.id di file ini -->
   <link rel="canonical" href="https://alengka.web.id/">
+  <link rel="alternate" hreflang="id" href="https://alengka.web.id/">
+  <link rel="alternate" hreflang="x-default" href="https://alengka.web.id/">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="Ringkasan untuk AI (llms.txt)">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
   <!-- ===== Open Graph (pratinjau link di WhatsApp, Facebook, Instagram) ===== -->
   <meta property="og:type" content="website">
@@ -28,12 +36,14 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Logo Alengka Home Living">
+  <meta property="og:see_also" content="https://alengka.web.id/llms.txt">
 
   <!-- ===== Twitter / X ===== -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Alengka Home Living">
   <meta name="twitter:description" content="Spesialis furnitur indoor dan outdoor custom untuk Cafe, Restoran, Padel, Hotel, Villa, dan Hunian.">
   <meta name="twitter:image" content="https://alengka.web.id/assets/images/og-image.webp">
+  <meta name="twitter:image:alt" content="Logo Alengka Home Living">
 
   <!-- ===== Ikon ===== -->
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
@@ -44,25 +54,229 @@
   <!-- ===== Font & Stylesheet ===== -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap">
-  <link rel="preload" as="image" href="assets/images/hero-bg.webp" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/style.css?v=36">
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="preload" as="image" type="image/webp" fetchpriority="high" href="assets/images/hero-bg.webp" imagesrcset="assets/images/hero-bg-640.webp 640w, assets/images/hero-bg.webp 1122w" imagesizes="100vw">
+  <link rel="stylesheet" href="assets/css/style.css?v=40">
 
   <!-- ===== Data terstruktur untuk Google ===== -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FurnitureStore",
-    "name": "Alengka Home Living",
-    "description": "Spesialis furnitur indoor dan outdoor custom untuk Cafe, Restoran, Padel, Hotel, Villa, dan Hunian.",
-    "url": "https://alengka.web.id/",
-    "image": "https://alengka.web.id/assets/images/og-image.webp",
-    "logo": "https://alengka.web.id/assets/images/icon-512.png",
-    "telephone": "+62 882-0074-96566",
-    "priceRange": "Rp495.000 - Rp8.989.000",
-    "areaServed": { "@type": "Country", "name": "Indonesia" },
-    "currenciesAccepted": "IDR"
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "FurnitureStore",
+        "Organization"
+      ],
+      "@id": "https://alengka.web.id/#organization",
+      "name": "Alengka Home Living",
+      "alternateName": "Alengka",
+      "url": "https://alengka.web.id/",
+      "description": "Spesialis furnitur indoor dan outdoor custom untuk cafe, restoran, padel, hotel, villa, dan hunian.",
+      "slogan": "Furnitur berkualitas dengan desain sesuai keinginan Anda",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://alengka.web.id/#logo",
+        "url": "https://alengka.web.id/assets/images/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "image": "https://alengka.web.id/assets/images/og-image.webp",
+      "telephone": "+62-882-0074-96566",
+      "priceRange": "Rp400.000 - Rp8.898.000",
+      "currenciesAccepted": "IDR",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Indonesia"
+      },
+      "knowsAbout": [
+        "Furnitur cafe",
+        "Furnitur restoran",
+        "Furnitur outdoor",
+        "Kursi besi",
+        "Kursi kayu jati",
+        "Furnitur rotan",
+        "Furnitur custom",
+        "Meja cafe"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+62-882-0074-96566",
+        "contactType": "sales",
+        "areaServed": "ID",
+        "availableLanguage": [
+          "id"
+        ],
+        "url": "https://wa.me/62882007496566"
+      },
+      "sameAs": [
+        "https://wa.me/62882007496566"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Katalog Produk Alengka Home Living",
+        "itemListElement": [
+          {
+            "@type": "OfferCatalog",
+            "name": "Kursi",
+            "url": "https://alengka.web.id/#katalog"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Kursi Lounge",
+            "url": "https://alengka.web.id/#katalog"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Kursi Bar",
+            "url": "https://alengka.web.id/#katalog"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Kursi Bistro Rotan",
+            "url": "https://alengka.web.id/#katalog"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Stool & Ottoman",
+            "url": "https://alengka.web.id/#katalog"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Bangku & Meja Panjang",
+            "url": "https://alengka.web.id/#katalog"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Meja",
+            "url": "https://alengka.web.id/#katalog"
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Set Meja & Kursi",
+            "url": "https://alengka.web.id/#katalog"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://alengka.web.id/#website",
+      "url": "https://alengka.web.id/",
+      "name": "Alengka Home Living",
+      "inLanguage": "id-ID",
+      "publisher": {
+        "@id": "https://alengka.web.id/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://alengka.web.id/#webpage",
+      "url": "https://alengka.web.id/",
+      "name": "Alengka Home Living | Spesialis Furnitur Indoor & Outdoor Custom",
+      "isPartOf": {
+        "@id": "https://alengka.web.id/#website"
+      },
+      "about": {
+        "@id": "https://alengka.web.id/#organization"
+      },
+      "inLanguage": "id-ID",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://alengka.web.id/assets/images/og-image.webp"
+      },
+      "datePublished": "2026-09-29",
+      "dateModified": "2026-12-10",
+      "description": "Katalog furnitur indoor dan outdoor custom untuk cafe, restoran, padel, hotel, villa, dan hunian. Rangka besi tebal, 200 warna, bisa custom, kirim seluruh Indonesia.",
+      "breadcrumb": {
+        "@id": "https://alengka.web.id/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://alengka.web.id/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Beranda",
+          "item": "https://alengka.web.id/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://alengka.web.id/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Apa itu Alengka Home Living?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Alengka Home Living adalah spesialis furnitur indoor dan outdoor custom untuk cafe, restoran, lapangan padel, hotel, villa, dan hunian. Katalognya memuat 260 model kursi, meja, bangku, stool, dan set meja kursi dari rangka pipa dan plat besi tebal, serta koleksi kayu jati dan rotan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Berapa harga furnitur Alengka Home Living?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kursi dan stool mulai dari Rp400.000, meja mulai dari Rp635.000, dan set meja dan kursi mulai dari Rp650.000. Harga tertera per item atau per set dan dapat berubah sewaktu waktu. Untuk proyek atau pembelian dalam jumlah banyak, harga bisa disesuaikan dengan budget Anda."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah desain, ukuran, dan bahan furnitur bisa custom?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bisa. Desain custom sesuai permintaan, ukuran meja dan bangku, bahan kain, tali anyam, hingga top meja seperti HPL, marmer, dan plat dapat disesuaikan dengan kebutuhan ruangan Anda."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Berapa kapasitas beban kursi Alengka?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Kursi 1 seater dirancang dengan kapasitas beban minimal 150 kg, menggunakan material besi dengan plat tebal dan konstruksi kokoh."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apa saja pilihan warna dan finishing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tersedia katalog 200 warna cat besi furniture dan 100 warna kain atau bahan, termasuk finishing duco. Warna finishing bisa disesuaikan dengan konsep dan identitas ruangan Anda."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Apakah Alengka Home Living melayani pengiriman ke seluruh Indonesia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ya. Pemesanan dan pengiriman furnitur dilayani ke berbagai wilayah di seluruh Indonesia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Furnitur Alengka cocok untuk tempat apa saja?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cocok untuk cafe, restoran, lapangan padel, hotel, villa, serta rumah dan taman, baik untuk penggunaan indoor maupun outdoor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Bagaimana cara memesan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pesan dalam 4 langkah: pilih produk dari katalog atau kirim referensi Anda, konsultasi ukuran, bahan, warna, dan jumlah lewat WhatsApp di +62 882-0074-96566, konfirmasi penawaran harga sesuai spesifikasi, lalu furnitur diproduksi dan dikirim ke lokasi Anda."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 
@@ -134,7 +348,7 @@
          Foto: assets/images/hero-bg.webp (disarankan landscape, lebar 1920px)
          ===================================================== -->
     <section class="hero" id="beranda">
-      <img class="hero__bg" src="assets/images/hero-bg.webp" alt="Set kursi dan meja besi Alengka di area outdoor cafe" width="1122" height="1402" fetchpriority="high">
+      <img class="hero__bg" src="assets/images/hero-bg.webp" srcset="assets/images/hero-bg-640.webp 640w, assets/images/hero-bg.webp 1122w" sizes="100vw" alt="Set kursi dan meja besi Alengka di area outdoor cafe" width="1122" height="1402" fetchpriority="high" decoding="async">
       <div class="hero__overlay" aria-hidden="true"></div>
 
       <div class="container hero__content">
@@ -362,6 +576,53 @@
     </section>
 
     <!-- =====================================================
+         FAQ (pertanyaan umum, juga dibaca mesin pencari & AI)
+         ===================================================== -->
+    <section class="section section--full faq" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="section__title" id="faq-title">Pertanyaan yang Sering Diajukan</h2>
+          <p class="section__lead">Jawaban singkat seputar harga, bahan, custom, dan pengiriman furnitur Alengka Home Living.</p>
+        </header>
+        <div class="faq__list reveal">
+          <details class="faq__item">
+            <summary>Apa itu Alengka Home Living?</summary>
+            <p>Alengka Home Living adalah spesialis furnitur indoor dan outdoor custom untuk cafe, restoran, lapangan padel, hotel, villa, dan hunian. Katalognya memuat 260 model kursi, meja, bangku, stool, dan set meja kursi dari rangka pipa dan plat besi tebal, serta koleksi kayu jati dan rotan.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Berapa harga furnitur Alengka Home Living?</summary>
+            <p>Kursi dan stool mulai dari Rp400.000, meja mulai dari Rp635.000, dan set meja dan kursi mulai dari Rp650.000. Harga tertera per item atau per set dan dapat berubah sewaktu waktu. Untuk proyek atau pembelian dalam jumlah banyak, harga bisa disesuaikan dengan budget Anda.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Apakah desain, ukuran, dan bahan furnitur bisa custom?</summary>
+            <p>Bisa. Desain custom sesuai permintaan, ukuran meja dan bangku, bahan kain, tali anyam, hingga top meja seperti HPL, marmer, dan plat dapat disesuaikan dengan kebutuhan ruangan Anda.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Berapa kapasitas beban kursi Alengka?</summary>
+            <p>Kursi 1 seater dirancang dengan kapasitas beban minimal 150 kg, menggunakan material besi dengan plat tebal dan konstruksi kokoh.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Apa saja pilihan warna dan finishing?</summary>
+            <p>Tersedia katalog 200 warna cat besi furniture dan 100 warna kain atau bahan, termasuk finishing duco. Warna finishing bisa disesuaikan dengan konsep dan identitas ruangan Anda.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Apakah Alengka Home Living melayani pengiriman ke seluruh Indonesia?</summary>
+            <p>Ya. Pemesanan dan pengiriman furnitur dilayani ke berbagai wilayah di seluruh Indonesia.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Furnitur Alengka cocok untuk tempat apa saja?</summary>
+            <p>Cocok untuk cafe, restoran, lapangan padel, hotel, villa, serta rumah dan taman, baik untuk penggunaan indoor maupun outdoor.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Bagaimana cara memesan?</summary>
+            <p>Pesan dalam 4 langkah: pilih produk dari katalog atau kirim referensi Anda, konsultasi ukuran, bahan, warna, dan jumlah lewat WhatsApp di +62 882-0074-96566, konfirmasi penawaran harga sesuai spesifikasi, lalu furnitur diproduksi dan dikirim ke lokasi Anda.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
          KONTAK (CTA PENUTUP)
          ===================================================== -->
     <section class="closing" id="kontak" aria-labelledby="kontak-title">
@@ -396,6 +657,11 @@
           +62 882-0074-96566
         </p>
       </div>
+      <nav class="footer__links" aria-label="Tautan footer">
+        <a href="#faq">FAQ</a>
+        <a href="/llms.txt">Info untuk AI</a>
+        <a href="/sitemap.xml">Peta Situs</a>
+      </nav>
       <p class="footer__copy">Copyright © 2026 Alengka Home Living. Hak cipta dilindungi.</p>
     </div>
   </footer>
@@ -453,7 +719,7 @@
   </div>
 
   <!-- ===== Script ===== -->
-  <script src="assets/js/products.js?v=36"></script>
-  <script src="assets/js/main.js?v=36"></script>
+  <script src="assets/js/products.js?v=40" defer></script>
+  <script src="assets/js/main.js?v=40" defer></script>
 </body>
 </html>

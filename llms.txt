@@ -1,0 +1,26 @@
+# Alengka Home Living
+
+> Alengka Home Living adalah spesialis furnitur indoor dan outdoor custom di Indonesia untuk cafe, restoran, lapangan padel, hotel, villa, dan hunian. Produk: kursi, meja, bangku, stool, dan set meja kursi dari rangka pipa dan plat besi tebal, serta koleksi kayu jati dan rotan. Desain, ukuran, bahan, dan warna bisa custom. Pengiriman ke seluruh Indonesia.
+
+Fakta singkat:
+- Nama brand: Alengka Home Living (Alengka)
+- Website: https://alengka.web.id/
+- Pemesanan dan konsultasi: WhatsApp +62 882-0074-96566 (https://wa.me/62882007496566)
+- Jumlah model di katalog: 260
+- Kapasitas beban kursi 1 seater: minimal 150 kg
+- Warna: katalog 200 warna cat besi furniture dan 100 warna kain atau bahan, termasuk finishing duco
+- Bahan custom: HPL, marmer, plat, kain, tali anyam
+- Harga: kursi dan stool mulai Rp400.000, meja mulai Rp635.000, set meja kursi mulai Rp650.000 (harga per item atau set, dapat berubah). Harga khusus untuk jumlah banyak dan proyek.
+- Area layanan: seluruh Indonesia
+
+## Halaman
+- [Beranda](https://alengka.web.id/): ringkasan, keunggulan, katalog, katalog warna, custom order, cara pesan
+- [Katalog produk](https://alengka.web.id/#katalog): seluruh produk dengan harga
+- [Katalog warna](https://alengka.web.id/#warna): 200 warna cat besi dan 100 warna kain
+- [Custom order](https://alengka.web.id/#custom): pesanan desain, ukuran, dan warna khusus
+- [Cara pesan](https://alengka.web.id/#cara-pesan): 4 langkah pemesanan
+- [FAQ](https://alengka.web.id/#faq): pertanyaan umum
+
+## Data lengkap
+- [Katalog lengkap dalam teks](https://alengka.web.id/llms-full.txt): nama, harga, dan spesifikasi seluruh produk
+- [Peta situs](https://alengka.web.id/sitemap.xml)

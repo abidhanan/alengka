@@ -167,6 +167,7 @@
       '. Boleh minta info ukuran, warna, dan ketersediaannya?';
   };
 
+  var thumb = function (src) { return src.replace(/\.webp$/, '-sm.webp'); };   // versi kecil untuk kartu
   var cardHTML = function (p, i) {
     var msg = waMsg(p);
     return '' +
@@ -174,7 +175,7 @@
        '<div class="card__inner">' +
         '<button class="card__open" data-open="' + p.id + '" aria-label="Lihat detail ' + esc(p.name) + '"></button>' +
         '<div class="card__media' + (p.cutout ? ' card__media--cutout' : '') + '" data-placeholder="' + esc(p.name) + '">' +
-          '<img src="' + esc(p.img) + '" alt="' + esc(p.name) + ' | Alengka Home Living" loading="lazy" decoding="async" width="900" height="900">' +
+          '<img src="' + esc(thumb(p.img)) + '" alt="' + esc(p.name) + ' | Alengka Home Living" loading="lazy" decoding="async" width="520" height="520">' +
         '</div>' +
         '<div class="card__body">' +
           '<h3 class="card__title">' + esc(p.name) + '</h3>' +
@@ -351,4 +352,26 @@
     else if (drop.classList.contains('is-open') && !nav.classList.contains('is-open')) { setDrop(false); dropBtn.focus(); }
     else if (nav.classList.contains('is-open')) setMenu(false);
   });
+
+  /* ---------- Data terstruktur produk (Product JSON-LD) untuk mesin pencari & AI ---------- */
+  var injectProductSchema = function () {
+    var origin = location.origin.indexOf('alengka') > -1 ? location.origin : 'https://alengka.web.id';
+    var list = products.map(function (p, i) {
+      var item = {
+        '@type': 'Product', name: p.name, description: p.spec, category: CAT_LABEL[p.cat],
+        image: origin + '/' + p.img, brand: { '@type': 'Brand', name: 'Alengka Home Living' }
+      };
+      if (p.price != null) {
+        item.offers = { '@type': 'Offer', price: String(p.price), priceCurrency: 'IDR', url: origin + '/#katalog',
+          seller: { '@type': 'Organization', name: 'Alengka Home Living' } };
+      }
+      return { '@type': 'ListItem', position: i + 1, item: item };
+    });
+    var s = document.createElement('script');
+    s.type = 'application/ld+json';
+    s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Katalog Produk Alengka Home Living', numberOfItems: list.length, itemListElement: list });
+    document.head.appendChild(s);
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(injectProductSchema, { timeout: 4000 });
+  else setTimeout(injectProductSchema, 2500);
 })();
