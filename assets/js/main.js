@@ -171,7 +171,7 @@
   var cardHTML = function (p, i) {
     var msg = waMsg(p);
     return '' +
-      '<article class="card" style="--i:' + (i % STAGGER) + '">' +
+      '<article class="card' + (i < STAGGER ? ' card--in' : '') + '" style="--i:' + (i % STAGGER) + '">' +
        '<div class="card__inner">' +
         '<button class="card__open" data-open="' + p.id + '" aria-label="Lihat detail ' + esc(p.name) + '"></button>' +
         '<div class="card__media' + (p.cutout ? ' card__media--cutout' : '') + '" data-placeholder="' + esc(p.name) + '">' +
@@ -190,10 +190,8 @@
       '</article>';
   };
 
-  var render = function () {
-    var list = products.filter(function (p) { return state.cat === 'all' || p.cat === state.cat; });
-    grid.innerHTML = list.map(cardHTML).join('');   // semua produk langsung tampil
-
+  var renderToken = 0;
+  var bindImgs = function () {
     // Foto belum ada / gagal dimuat -> tampilkan placeholder elegan
     $$('.card__media img', grid).forEach(function (img) {
       if (img.dataset.bound) return;
@@ -201,6 +199,26 @@
       var fail = function () { img.parentNode.classList.add('is-missing'); };
       if (img.complete && img.naturalWidth === 0) fail(); else img.addEventListener('error', fail);
     });
+  };
+
+  /* Semua produk tampil otomatis tanpa tombol: 24 kartu pertama langsung,
+     sisanya menyusul bertahap saat browser senggang (menjaga halaman tetap ringan & cepat) */
+  var FIRST = 24, CHUNK = 36;
+  var render = function () {
+    var list = products.filter(function (p) { return state.cat === 'all' || p.cat === state.cat; });
+    var token = ++renderToken;
+    var done = Math.min(FIRST, list.length);
+    grid.innerHTML = list.slice(0, done).map(cardHTML).join('');
+    bindImgs();
+    var idle = window.requestIdleCallback || function (fn) { return setTimeout(fn, 60); };
+    (function next() {
+      if (token !== renderToken || done >= list.length) return;
+      var end = Math.min(done + CHUNK, list.length);
+      grid.insertAdjacentHTML('beforeend', list.slice(done, end).map(function (p, k) { return cardHTML(p, done + k); }).join(''));
+      done = end;
+      bindImgs();
+      idle(next, { timeout: 500 });
+    })();
   };
 
   var selectCat = function (cat) {

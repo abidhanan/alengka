@@ -343,8 +343,8 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
   min-height: 400px;
 }
-.card {
-  display: flex;
+.card { display: flex; }
+.card--in {
   animation: cardIn .7s var(--ease) both;
   animation-delay: calc(var(--i, 0) * 60ms);
 }
