@@ -195,3 +195,12 @@ Nomor `62882007496566` ada di `index.html` (link `wa.me`) dan di `assets/js/main
 | `set-cafe-restoran-outdoor.webp` | Set Cafe & Restoran Outdoor |
 | `set-meja-70-kursi-lengan.webp` | Set Meja 70x70 + Kursi Lengan |
 | `set-meja-bar-panjang-stool.webp` | Set Meja Bar Panjang + Stool |
+
+## SEO, GEO, AEO, dan Performa
+
+- **Data terstruktur (JSON-LD):** toko furnitur/organisasi, website, halaman, FAQ (`FAQPage`), dan daftar 260 produk (`ItemList` + `Product` + harga) ada di `index.html`.
+- **FAQ:** bagian `#faq` di halaman (juga dibaca mesin pencari dan AI sebagai jawaban langsung).
+- **Untuk AI:** `llms.txt` (ringkasan) dan `llms-full.txt` (seluruh katalog dalam teks). `robots.txt` mengizinkan crawler mesin pencari dan AI.
+- **Peta situs:** `sitemap.xml` memuat semua gambar produk.
+- **Performa:** thumbnail kartu `*-sm.webp`, hero responsif, font di-host-kan inline + preload, katalog dirender bertahap, header cache di `vercel.json`.
+- **Setelah menambah/mengubah produk:** jalankan ulang `python _src/make_thumbs.py` (thumbnail), `python _src/seo_build.py` lalu `python _src/seo_build2.py` (FAQ harga, JSON-LD, sitemap, llms), kemudian naikkan angka `?v=` di `index.html`.
